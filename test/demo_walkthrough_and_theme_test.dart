@@ -1,18 +1,15 @@
-import 'dart:io';
-
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:net_bench/data/repositories/benchmark_repository.dart';
 import 'package:net_bench/data/services/database/benchmark_database_service.dart';
-import 'package:net_bench/data/services/database/shared_device_database.dart';
 import 'package:net_bench/main.dart';
 import 'package:net_bench/ui/theme/app_theme.dart';
 import 'package:net_bench/ui/view_models/benchmark_view_model.dart';
 import 'package:net_bench/ui/view_models/server_view_model.dart';
 import 'package:net_bench/ui/views/home_screen.dart';
 import 'package:net_bench/ui/widgets/guided_tour_overlay.dart';
-import 'package:path/path.dart' as p;
+import 'package:network_suite_shared/network_suite_shared.dart';
 import 'package:provider/provider.dart';
 import 'package:sqlite3/sqlite3.dart';
 
@@ -341,9 +338,7 @@ void main() {
       tester.view.devicePixelRatio = 1.0;
       addTearDown(() => tester.view.resetPhysicalSize());
 
-      final tempDir = Directory.systemTemp.createTempSync('net_bench_theme_');
-      final tempDbPath = p.join(tempDir.path, 'shared_devices.db');
-      final sharedDb = SharedDeviceDatabase(customPath: tempDbPath);
+      final sharedDb = SharedDeviceDatabase(customDb: sqlite3.openInMemory());
       await sharedDb.setThemeMode('dark');
 
       final inMemoryDb = sqlite3.openInMemory();
@@ -356,10 +351,7 @@ void main() {
         benchVm.dispose();
         serverVm.dispose();
         repository.dispose();
-        sharedDb.dispose();
-        if (tempDir.existsSync()) {
-          tempDir.deleteSync(recursive: true);
-        }
+        sharedDb.close();
       });
 
       await tester.pumpWidget(

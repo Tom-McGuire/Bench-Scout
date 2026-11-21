@@ -1,9 +1,9 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:network_suite_shared/network_suite_shared.dart';
 import 'package:provider/provider.dart';
 import 'data/repositories/benchmark_repository.dart';
-import 'data/services/database/shared_device_database.dart';
 import 'domain/models/launch_adapter_config.dart';
 import 'ui/theme/app_theme.dart';
 import 'ui/view_models/benchmark_view_model.dart';
@@ -15,6 +15,9 @@ void main(List<String> args) async {
 
   final launchAdapterConfig = LaunchAdapterConfig.fromArgs(args);
   final repository = BenchmarkRepository();
+  try {
+    await SharedDeviceDatabase.instance.init();
+  } catch (_) {}
   final initialMode = await SharedDeviceDatabase.instance.getThemeMode();
   AppTheme.isDark = (initialMode == 'dark');
 
