@@ -1,8 +1,8 @@
 import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:net_bench/data/services/export/export_service.dart';
-import 'package:net_bench/domain/models/benchmark_result.dart';
-import 'package:net_bench/domain/models/live_sample.dart';
+import 'package:bench_scout/data/services/export/export_service.dart';
+import 'package:bench_scout/domain/models/benchmark_result.dart';
+import 'package:bench_scout/domain/models/live_sample.dart';
 
 void main() {
   group('ExportService Tests', () {

@@ -1,15 +1,15 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqlite3/sqlite3.dart';
-import 'package:net_bench/data/repositories/benchmark_repository.dart';
-import 'package:net_bench/data/services/database/benchmark_database_service.dart';
-import 'package:net_bench/domain/models/benchmark_result.dart';
-import 'package:net_bench/ui/theme/app_theme.dart';
-import 'package:net_bench/ui/view_models/server_view_model.dart';
-import 'package:net_bench/ui/views/widgets/common/empty_state_card.dart';
-import 'package:net_bench/ui/views/widgets/history/comparison_matrix_card.dart';
-import 'package:net_bench/ui/views/widgets/history/history_data_table.dart';
-import 'package:net_bench/ui/views/widgets/server/server_monitor_card.dart';
+import 'package:bench_scout/data/repositories/benchmark_repository.dart';
+import 'package:bench_scout/data/services/database/benchmark_database_service.dart';
+import 'package:bench_scout/domain/models/benchmark_result.dart';
+import 'package:bench_scout/ui/theme/app_theme.dart';
+import 'package:bench_scout/ui/view_models/server_view_model.dart';
+import 'package:bench_scout/ui/views/widgets/common/empty_state_card.dart';
+import 'package:bench_scout/ui/views/widgets/history/comparison_matrix_card.dart';
+import 'package:bench_scout/ui/views/widgets/history/history_data_table.dart';
+import 'package:bench_scout/ui/views/widgets/server/server_monitor_card.dart';
 
 void main() {
   group('EmptyStateCard Widget Tests', () {

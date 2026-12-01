@@ -3,25 +3,26 @@ import 'dart:ui';
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
-import 'package:net_bench/domain/models/benchmark_preset.dart';
-import 'package:net_bench/domain/models/benchmark_result.dart';
-import 'package:net_bench/domain/models/discovered_node.dart';
-import 'package:net_bench/domain/models/network_adapter.dart';
-import 'package:net_bench/ui/theme/app_theme.dart';
-import 'package:net_bench/ui/view_models/benchmark_view_model.dart';
-import 'package:net_bench/ui/view_models/server_view_model.dart';
-import 'package:net_bench/ui/views/dialogs/device_library_dialog.dart';
-import 'package:net_bench/ui/views/dialogs/installation_guide_dialog.dart';
-import 'package:net_bench/ui/views/dialogs/settings_dialog.dart';
-import 'package:net_bench/ui/views/widgets/chart/live_throughput_chart.dart';
-import 'package:net_bench/ui/views/widgets/common/command_preview_card.dart';
-import 'package:net_bench/ui/views/widgets/common/status_badge.dart';
-import 'package:net_bench/ui/views/widgets/discovery/discovered_nodes_bar.dart';
-import 'package:net_bench/ui/views/widgets/gauge/throughput_gauge_widget.dart';
-import 'package:net_bench/ui/views/widgets/history/comparison_matrix_card.dart';
-import 'package:net_bench/ui/views/widgets/history/history_data_table.dart';
-import 'package:net_bench/ui/views/widgets/server/server_monitor_card.dart';
-import 'package:net_bench/ui/widgets/guided_tour_overlay.dart';
+import 'package:url_launcher/url_launcher.dart';
+import 'package:bench_scout/domain/models/benchmark_preset.dart';
+import 'package:bench_scout/domain/models/benchmark_result.dart';
+import 'package:bench_scout/domain/models/discovered_node.dart';
+import 'package:bench_scout/domain/models/network_adapter.dart';
+import 'package:bench_scout/ui/theme/app_theme.dart';
+import 'package:bench_scout/ui/view_models/benchmark_view_model.dart';
+import 'package:bench_scout/ui/view_models/server_view_model.dart';
+import 'package:bench_scout/ui/views/dialogs/device_library_dialog.dart';
+import 'package:bench_scout/ui/views/dialogs/installation_guide_dialog.dart';
+import 'package:bench_scout/ui/views/dialogs/settings_dialog.dart';
+import 'package:bench_scout/ui/views/widgets/chart/live_throughput_chart.dart';
+import 'package:bench_scout/ui/views/widgets/common/command_preview_card.dart';
+import 'package:bench_scout/ui/views/widgets/common/status_badge.dart';
+import 'package:bench_scout/ui/views/widgets/discovery/discovered_nodes_bar.dart';
+import 'package:bench_scout/ui/views/widgets/gauge/throughput_gauge_widget.dart';
+import 'package:bench_scout/ui/views/widgets/history/comparison_matrix_card.dart';
+import 'package:bench_scout/ui/views/widgets/history/history_data_table.dart';
+import 'package:bench_scout/ui/views/widgets/server/server_monitor_card.dart';
+import 'package:bench_scout/ui/widgets/guided_tour_overlay.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -45,6 +46,33 @@ class _HomeScreenState extends State<HomeScreen>
   final GlobalKey _tourExitDemoKey = GlobalKey();
 
   static final DateFormat _dateFormat = DateFormat('yyyy-MM-dd HH:mm:ss');
+  static final Uri _userManualUri = Uri.parse(
+    'https://github.com/Tom-McGuire/Bench-Scout/blob/main/USER_MANUAL.pdf',
+  );
+
+  Future<void> _openUserManual(BuildContext context) async {
+    try {
+      final ok = await launchUrl(
+        _userManualUri,
+        mode: LaunchMode.externalApplication,
+      );
+      if (!ok && context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Could not open $_userManualUri in browser.'),
+          ),
+        );
+      }
+    } catch (_) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Could not open $_userManualUri in browser.'),
+          ),
+        );
+      }
+    }
+  }
 
   @override
   void initState() {
@@ -299,7 +327,7 @@ class _HomeScreenState extends State<HomeScreen>
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Text(
-                              'NET-BENCH',
+                              'BENCH SCOUT',
                               style: TextStyle(
                                 fontSize: 13,
                                 fontWeight: FontWeight.bold,
@@ -631,11 +659,18 @@ class _HomeScreenState extends State<HomeScreen>
                       ),
                       const SizedBox(width: 4),
 
-                      // Help & Settings
+                      // Help (User Manual PDF), Install Guide & Settings
                       IconButton(
                         icon: Icon(Icons.help_outline,
                             size: 16, color: AppTheme.textSecondary),
-                        tooltip: 'iPerf3 Installation Guide & Help',
+                        tooltip: 'User Manual (PDF)',
+                        visualDensity: VisualDensity.compact,
+                        onPressed: () => _openUserManual(context),
+                      ),
+                      IconButton(
+                        icon: Icon(Icons.download_for_offline_outlined,
+                            size: 16, color: AppTheme.textSecondary),
+                        tooltip: 'iPerf3 Installation Guide',
                         visualDensity: VisualDensity.compact,
                         onPressed: () => _openInstallGuide(benchVm),
                       ),

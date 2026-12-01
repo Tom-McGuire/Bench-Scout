@@ -90,12 +90,12 @@ BEGIN
         BLOCK "040904e4"
         BEGIN
             VALUE "CompanyName", "Tom McGuire" "\0"
-            VALUE "FileDescription", "Local Network Benchmarker & iPerf3 GUI" "\0"
+            VALUE "FileDescription", "Bench Scout - Local Network Benchmarker & iPerf3 Station" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "net_bench" "\0"
+            VALUE "InternalName", "bench_scout" "\0"
             VALUE "LegalCopyright", "Copyright (C) 2026 Tom McGuire. All rights reserved." "\0"
-            VALUE "OriginalFilename", "net_bench.exe" "\0"
-            VALUE "ProductName", "Net-Bench" "\0"
+            VALUE "OriginalFilename", "bench_scout.exe" "\0"
+            VALUE "ProductName", "Bench Scout" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

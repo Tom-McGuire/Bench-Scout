@@ -1,6 +1,6 @@
 import 'dart:math';
 import 'package:material_ui/material_ui.dart';
-import 'package:net_bench/ui/theme/app_theme.dart';
+import 'package:bench_scout/ui/theme/app_theme.dart';
 
 class ThroughputGaugeWidget extends StatelessWidget {
   const ThroughputGaugeWidget({

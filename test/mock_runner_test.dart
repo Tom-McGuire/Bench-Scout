@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:net_bench/data/services/iperf/iperf_mock_service.dart';
-import 'package:net_bench/domain/models/benchmark_config.dart';
-import 'package:net_bench/domain/models/live_sample.dart';
+import 'package:bench_scout/data/services/iperf/iperf_mock_service.dart';
+import 'package:bench_scout/domain/models/benchmark_config.dart';
+import 'package:bench_scout/domain/models/live_sample.dart';
 
 void main() {
   test('Mock service streams live samples and completes result', () async {

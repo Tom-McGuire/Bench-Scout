@@ -67,7 +67,7 @@ class DiscoveryService {
           .replaceAll(RegExp(r'[\x00-\x1F\x7F]'), '')
           .trim();
       final payload = jsonEncode({
-        'app': 'net-bench',
+        'app': 'bench-scout',
         'hostname': safeHostname.length > 48
             ? safeHostname.substring(0, 48)
             : safeHostname,
@@ -92,7 +92,7 @@ class DiscoveryService {
       final json = jsonDecode(msg);
       if (json is! Map<String, dynamic>) return;
 
-      if (json['app'] == 'net-bench') {
+      if (json['app'] == 'bench-scout' || json['app'] == 'net-bench') {
         final ip = dg.address.address;
         if (!NetworkValidator.isValidIp(ip)) return;
 

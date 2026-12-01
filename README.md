@@ -1,6 +1,8 @@
-# Local Network Benchmarker & iPerf3 GUI (`net-bench`)
+# Bench Scout — Local Network Benchmarker & iPerf3 Station
 
 A modern, high-performance cross-platform Flutter desktop application (**Windows, macOS, and Linux**) designed for local network throughput testing, jitter/loss analysis, bufferbloat diagnosis, and comparative historical performance benchmarking using **iPerf3**.
+
+> **Documentation:** See [`USER_MANUAL.pdf`](USER_MANUAL.pdf) for the complete illustrated desktop user manual.
 
 ---
 
@@ -8,7 +10,7 @@ A modern, high-performance cross-platform Flutter desktop application (**Windows
 
 `iperf3` is the gold standard for bandwidth throughput testing across network infrastructure, switches, access points, and hypervisors (UniFi, pfSense, OPNsense, TrueNAS, Proxmox). However, running tests via command-line arguments across repetitive test cycles makes comparing historical runs, isolating transient packet loss, and observing jitter/bufferbloat trends cumbersome.
 
-**net-bench** provides an intuitive desktop control center that wraps both the **client** and **server daemon** workflows of `iperf3`, complete with:
+**Bench Scout** (`bench_scout`) provides an intuitive desktop control center that wraps both the **client** and **server daemon** workflows of `iperf3`, complete with:
 - Subnet discovery for finding other benchmarker instances on the LAN.
 - Real-time live gauge & area sparklines with micro-telemetry.
 - Automated bufferbloat delta measurement ($RTT_{loaded} - RTT_{idle}$).
@@ -34,7 +36,7 @@ A modern, high-performance cross-platform Flutter desktop application (**Windows
 - **Clean Lifecycle & Port Cleanup**: Intercepts application window closing to gracefully terminate active server daemons and release listening ports.
 
 ### 3. Automatic Subnet Node Discovery
-- **UDP Broadcast Beaconing**: Background discovery scanner broadcasts on UDP port `52010` to locate other active `net-bench` instances across the local subnet.
+- **UDP Broadcast Beaconing**: Background discovery scanner broadcasts on UDP port `52010` to locate other active `Bench Scout` instances across the local subnet.
 - **1-Click Target Selection**: Discovered nodes appear in a dedicated toolbar with hostnames and IP addresses for instant test targeting.
 
 ### 4. Historical Test Runs & Comparison Matrix
@@ -56,7 +58,7 @@ A modern, high-performance cross-platform Flutter desktop application (**Windows
 These tools are free and independent projects and are not yet code-signed with expensive commercial certificates:
 
 - **Windows**: If SmartScreen appears, click **"More info"** → **"Run anyway"**.
-- **macOS**: Right-click the `.app` file, select **Open**, and confirm the prompt (or run `xattr -c NetBench.app` in Terminal).
+- **macOS**: Right-click the `.app` file, select **Open**, and confirm the prompt (or run `xattr -c "Bench Scout.app"` in Terminal).
 
 ---
 

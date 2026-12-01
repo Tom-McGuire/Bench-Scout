@@ -1,12 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqlite3/sqlite3.dart';
-import 'package:net_bench/data/repositories/benchmark_repository.dart';
-import 'package:net_bench/data/services/database/benchmark_database_service.dart';
-import 'package:net_bench/domain/models/benchmark_preset.dart';
-import 'package:net_bench/domain/models/benchmark_result.dart';
-import 'package:net_bench/domain/models/discovered_node.dart';
-import 'package:net_bench/ui/view_models/benchmark_view_model.dart';
-import 'package:net_bench/ui/view_models/server_view_model.dart';
+import 'package:bench_scout/data/repositories/benchmark_repository.dart';
+import 'package:bench_scout/data/services/database/benchmark_database_service.dart';
+import 'package:bench_scout/domain/models/benchmark_preset.dart';
+import 'package:bench_scout/domain/models/benchmark_result.dart';
+import 'package:bench_scout/domain/models/discovered_node.dart';
+import 'package:bench_scout/ui/view_models/benchmark_view_model.dart';
+import 'package:bench_scout/ui/view_models/server_view_model.dart';
 
 void main() {
   late Database inMemoryDb;

@@ -2,9 +2,9 @@ import 'dart:io';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
-import 'package:net_bench/ui/theme/app_theme.dart';
-import 'package:net_bench/ui/view_models/benchmark_view_model.dart';
-import 'package:net_bench/ui/views/widgets/common/status_badge.dart';
+import 'package:bench_scout/ui/theme/app_theme.dart';
+import 'package:bench_scout/ui/view_models/benchmark_view_model.dart';
+import 'package:bench_scout/ui/views/widgets/common/status_badge.dart';
 
 class InstallationGuideDialog extends StatefulWidget {
   const InstallationGuideDialog({super.key, required this.viewModel});
@@ -266,7 +266,7 @@ class _InstallationGuideDialogState extends State<InstallationGuideDialog> {
               'Open Windows PowerShell or Command Prompt and run the following command:',
           command: 'winget install iperf3',
           notes:
-              '• Installs in seconds without requiring manual zip downloads.\n• Installs to system PATH so net-bench auto-detects it immediately.',
+              '• Installs in seconds without requiring manual zip downloads.\n• Installs to system PATH so Bench Scout auto-detects it immediately.',
         ),
         const SizedBox(height: 10),
         // Method 2: Chocolatey
@@ -287,7 +287,7 @@ class _InstallationGuideDialogState extends State<InstallationGuideDialog> {
           command: 'https://iperf.fr/iperf-download.php',
           isUrl: true,
           notes:
-              '• Extract iperf3.exe and cygwin1.dll to C:\\Program Files\\iperf3\\\n• net-bench checks Program Files automatically on startup.',
+              '• Extract iperf3.exe and cygwin1.dll to C:\\Program Files\\iperf3\\\n• Bench Scout checks Program Files automatically on startup.',
         ),
       ],
     );
@@ -303,7 +303,7 @@ class _InstallationGuideDialogState extends State<InstallationGuideDialog> {
           description: 'Open Terminal and install iPerf3 via Homebrew:',
           command: 'brew install iperf3',
           notes:
-              '• Installs to /opt/homebrew/bin/iperf3 (Apple Silicon) or /usr/local/bin/iperf3 (Intel).\n• Automatically auto-detected by net-bench.',
+              '• Installs to /opt/homebrew/bin/iperf3 (Apple Silicon) or /usr/local/bin/iperf3 (Intel).\n• Automatically auto-detected by Bench Scout.',
         ),
       ],
     );

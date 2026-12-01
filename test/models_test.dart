@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:net_bench/domain/models/benchmark_config.dart';
-import 'package:net_bench/domain/models/benchmark_preset.dart';
-import 'package:net_bench/domain/models/benchmark_result.dart';
-import 'package:net_bench/domain/models/live_sample.dart';
+import 'package:bench_scout/domain/models/benchmark_config.dart';
+import 'package:bench_scout/domain/models/benchmark_preset.dart';
+import 'package:bench_scout/domain/models/benchmark_result.dart';
+import 'package:bench_scout/domain/models/live_sample.dart';
 
 void main() {
   group('BenchmarkConfig CLI Arguments', () {

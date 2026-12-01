@@ -1,9 +1,9 @@
 import 'dart:async';
 import 'package:material_ui/material_ui.dart';
-import 'package:net_bench/data/repositories/benchmark_repository.dart';
-import 'package:net_bench/domain/models/launch_adapter_config.dart';
-import 'package:net_bench/domain/models/network_adapter.dart';
-import 'package:net_bench/domain/models/server_state.dart';
+import 'package:bench_scout/data/repositories/benchmark_repository.dart';
+import 'package:bench_scout/domain/models/launch_adapter_config.dart';
+import 'package:bench_scout/domain/models/network_adapter.dart';
+import 'package:bench_scout/domain/models/server_state.dart';
 
 class ServerViewModel extends ChangeNotifier {
   ServerViewModel({

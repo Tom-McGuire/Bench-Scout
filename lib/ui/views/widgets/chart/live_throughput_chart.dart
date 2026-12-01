@@ -1,7 +1,7 @@
 import 'package:fl_chart/fl_chart.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:net_bench/domain/models/live_sample.dart';
-import 'package:net_bench/ui/theme/app_theme.dart';
+import 'package:bench_scout/domain/models/live_sample.dart';
+import 'package:bench_scout/ui/theme/app_theme.dart';
 
 class LiveThroughputChart extends StatefulWidget {
   const LiveThroughputChart({

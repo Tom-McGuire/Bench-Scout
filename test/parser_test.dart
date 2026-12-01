@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:net_bench/data/services/iperf/iperf_output_parser.dart';
-import 'package:net_bench/domain/models/benchmark_config.dart';
+import 'package:bench_scout/data/services/iperf/iperf_output_parser.dart';
+import 'package:bench_scout/domain/models/benchmark_config.dart';
 
 void main() {
   group('IPerfOutputParser - Real iPerf3 Fixture Parsing', () {

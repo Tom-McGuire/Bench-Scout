@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:net_bench/data/services/discovery/discovery_service.dart';
-import 'package:net_bench/domain/models/discovered_node.dart';
+import 'package:bench_scout/data/services/discovery/discovery_service.dart';
+import 'package:bench_scout/domain/models/discovered_node.dart';
 
 void main() {
   group('DiscoveredNode Model Tests', () {

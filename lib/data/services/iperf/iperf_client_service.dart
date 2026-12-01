@@ -1,10 +1,10 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
-import 'package:net_bench/data/services/ping/bufferbloat_ping_service.dart';
-import 'package:net_bench/domain/models/benchmark_config.dart';
-import 'package:net_bench/domain/models/benchmark_result.dart';
-import 'package:net_bench/domain/models/live_sample.dart';
+import 'package:bench_scout/data/services/ping/bufferbloat_ping_service.dart';
+import 'package:bench_scout/domain/models/benchmark_config.dart';
+import 'package:bench_scout/domain/models/benchmark_result.dart';
+import 'package:bench_scout/domain/models/live_sample.dart';
 import 'iperf_output_parser.dart';
 
 class IPerfClientService {

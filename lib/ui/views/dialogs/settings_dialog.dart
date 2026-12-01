@@ -1,9 +1,9 @@
 import 'package:file_picker/file_picker.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:net_bench/ui/theme/app_theme.dart';
-import 'package:net_bench/ui/view_models/benchmark_view_model.dart';
-import 'package:net_bench/ui/views/dialogs/installation_guide_dialog.dart';
-import 'package:net_bench/ui/views/widgets/common/status_badge.dart';
+import 'package:bench_scout/ui/theme/app_theme.dart';
+import 'package:bench_scout/ui/view_models/benchmark_view_model.dart';
+import 'package:bench_scout/ui/views/dialogs/installation_guide_dialog.dart';
+import 'package:bench_scout/ui/views/widgets/common/status_badge.dart';
 
 class SettingsDialog extends StatefulWidget {
   const SettingsDialog({super.key, required this.viewModel});

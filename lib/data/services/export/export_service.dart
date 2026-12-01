@@ -3,7 +3,7 @@ import 'dart:io';
 import 'dart:typed_data';
 import 'package:csv/csv.dart';
 import 'package:file_picker/file_picker.dart';
-import 'package:net_bench/domain/models/benchmark_result.dart';
+import 'package:bench_scout/domain/models/benchmark_result.dart';
 
 class ExportService {
   /// Sanitize cell to prevent CSV formula injection in spreadsheet software.
@@ -97,7 +97,7 @@ class ExportService {
   Future<String?> exportCsvWithDialog(BenchmarkResult result) async {
     final csvContent = generateCsv(result);
     final cleanProfile = sanitizeFileName(result.profileName);
-    final fileName = 'net_bench_${cleanProfile}_${result.id}.csv';
+    final fileName = 'bench_scout_${cleanProfile}_${result.id}.csv';
 
     final saveUri = await FilePicker.saveFile(
       dialogTitle: 'Export Benchmark CSV Report',
@@ -119,7 +119,7 @@ class ExportService {
   Future<String?> exportJsonWithDialog(BenchmarkResult result) async {
     final jsonContent = generateJson(result);
     final cleanProfile = sanitizeFileName(result.profileName);
-    final fileName = 'net_bench_${cleanProfile}_${result.id}.json';
+    final fileName = 'bench_scout_${cleanProfile}_${result.id}.json';
 
     final saveUri = await FilePicker.saveFile(
       dialogTitle: 'Export Benchmark JSON Report',

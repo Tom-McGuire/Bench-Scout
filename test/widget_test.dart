@@ -2,14 +2,14 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:sqlite3/sqlite3.dart';
-import 'package:net_bench/data/repositories/benchmark_repository.dart';
-import 'package:net_bench/data/services/database/benchmark_database_service.dart';
-import 'package:net_bench/main.dart';
-import 'package:net_bench/ui/view_models/benchmark_view_model.dart';
-import 'package:net_bench/ui/view_models/server_view_model.dart';
+import 'package:bench_scout/data/repositories/benchmark_repository.dart';
+import 'package:bench_scout/data/services/database/benchmark_database_service.dart';
+import 'package:bench_scout/main.dart';
+import 'package:bench_scout/ui/view_models/benchmark_view_model.dart';
+import 'package:bench_scout/ui/view_models/server_view_model.dart';
 
 void main() {
-  testWidgets('NetBenchApp renders top control bar, tabs, and preset chips',
+  testWidgets('BenchScoutApp renders top control bar, tabs, and preset chips',
       (WidgetTester tester) async {
     // Configure standard desktop viewport dimensions (1280x800)
     tester.view.physicalSize = const Size(1280, 800);
@@ -30,7 +30,7 @@ void main() {
             create: (_) => ServerViewModel(repository: repository),
           ),
         ],
-        child: const NetBenchApp(),
+        child: const BenchScoutApp(),
       ),
     );
 
@@ -38,7 +38,7 @@ void main() {
     await tester.pump();
 
     // Verify Brand title & workspace tabs
-    expect(find.text('NET-BENCH'), findsOneWidget);
+    expect(find.text('BENCH SCOUT'), findsOneWidget);
     expect(find.text('LIVE BENCHMARK'), findsOneWidget);
     expect(find.text('SERVER DAEMON'), findsOneWidget);
 
@@ -47,8 +47,9 @@ void main() {
     expect(find.text('UDP Jitter Check'), findsOneWidget);
     expect(find.text('Bufferbloat Test'), findsOneWidget);
 
-    // Verify Action button
+    // Verify Action button and User Manual help link
     expect(find.text('START TEST'), findsOneWidget);
+    expect(find.byTooltip('User Manual (PDF)'), findsOneWidget);
 
     // Clean up
     repository.dispose();

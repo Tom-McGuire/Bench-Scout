@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:net_bench/domain/models/discovered_node.dart';
-import 'package:net_bench/ui/theme/app_theme.dart';
+import 'package:bench_scout/domain/models/discovered_node.dart';
+import 'package:bench_scout/ui/theme/app_theme.dart';
 
 class DiscoveredNodesBar extends StatelessWidget {
   const DiscoveredNodesBar({

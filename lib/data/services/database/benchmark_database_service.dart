@@ -3,8 +3,8 @@ import 'dart:io';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:sqlite3/sqlite3.dart';
-import 'package:net_bench/domain/models/benchmark_result.dart';
-import 'package:net_bench/domain/models/live_sample.dart';
+import 'package:bench_scout/domain/models/benchmark_result.dart';
+import 'package:bench_scout/domain/models/live_sample.dart';
 
 class BenchmarkDatabaseService {
   BenchmarkDatabaseService({Database? db}) {
@@ -25,7 +25,7 @@ class BenchmarkDatabaseService {
       _db = sqlite3.openInMemory();
     } else {
       final appSupportDir = await getApplicationSupportDirectory();
-      final dbPath = p.join(appSupportDir.path, 'net_bench', 'net_bench.db');
+      final dbPath = p.join(appSupportDir.path, 'bench_scout', 'bench_scout.db');
       final dbFile = File(dbPath);
       if (!await dbFile.parent.exists()) {
         await dbFile.parent.create(recursive: true);

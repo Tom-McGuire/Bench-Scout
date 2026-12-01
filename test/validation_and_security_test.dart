@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:net_bench/data/services/export/export_service.dart';
-import 'package:net_bench/data/services/iperf/iperf_binary_service.dart';
-import 'package:net_bench/domain/models/network_validator.dart';
+import 'package:bench_scout/data/services/export/export_service.dart';
+import 'package:bench_scout/data/services/iperf/iperf_binary_service.dart';
+import 'package:bench_scout/domain/models/network_validator.dart';
 
 void main() {
   group('NetworkValidator Security & Format Validation', () {
@@ -78,7 +78,7 @@ void main() {
     });
 
     test('sanitizes illegal file path characters in generated filenames', () {
-      expect(ExportService.sanitizeFileName('netbench:test*file?.csv'), equals('netbench_test_file_.csv'));
+      expect(ExportService.sanitizeFileName('benchscout:test*file?.csv'), equals('benchscout_test_file_.csv'));
       expect(ExportService.sanitizeFileName('run/2026\\01"|<>'), equals('run_2026_01____'));
     });
   });

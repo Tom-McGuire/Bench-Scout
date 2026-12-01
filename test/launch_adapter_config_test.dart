@@ -1,11 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqlite3/sqlite3.dart';
-import 'package:net_bench/data/repositories/benchmark_repository.dart';
-import 'package:net_bench/data/services/database/benchmark_database_service.dart';
-import 'package:net_bench/domain/models/launch_adapter_config.dart';
-import 'package:net_bench/domain/models/network_adapter.dart';
-import 'package:net_bench/ui/view_models/benchmark_view_model.dart';
-import 'package:net_bench/ui/view_models/server_view_model.dart';
+import 'package:bench_scout/data/repositories/benchmark_repository.dart';
+import 'package:bench_scout/data/services/database/benchmark_database_service.dart';
+import 'package:bench_scout/domain/models/launch_adapter_config.dart';
+import 'package:bench_scout/domain/models/network_adapter.dart';
+import 'package:bench_scout/ui/view_models/benchmark_view_model.dart';
+import 'package:bench_scout/ui/view_models/server_view_model.dart';
 
 class _FakeAdapterRepository extends BenchmarkRepository {
   _FakeAdapterRepository({

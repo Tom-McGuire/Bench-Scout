@@ -1,14 +1,14 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:net_bench/data/repositories/benchmark_repository.dart';
-import 'package:net_bench/data/services/database/benchmark_database_service.dart';
-import 'package:net_bench/main.dart';
-import 'package:net_bench/ui/theme/app_theme.dart';
-import 'package:net_bench/ui/view_models/benchmark_view_model.dart';
-import 'package:net_bench/ui/view_models/server_view_model.dart';
-import 'package:net_bench/ui/views/home_screen.dart';
-import 'package:net_bench/ui/widgets/guided_tour_overlay.dart';
+import 'package:bench_scout/data/repositories/benchmark_repository.dart';
+import 'package:bench_scout/data/services/database/benchmark_database_service.dart';
+import 'package:bench_scout/main.dart';
+import 'package:bench_scout/ui/theme/app_theme.dart';
+import 'package:bench_scout/ui/view_models/benchmark_view_model.dart';
+import 'package:bench_scout/ui/view_models/server_view_model.dart';
+import 'package:bench_scout/ui/views/home_screen.dart';
+import 'package:bench_scout/ui/widgets/guided_tour_overlay.dart';
 import 'package:network_suite_shared/network_suite_shared.dart';
 import 'package:provider/provider.dart';
 import 'package:sqlite3/sqlite3.dart';
@@ -332,7 +332,7 @@ void main() {
     });
 
     testWidgets(
-        'NetBenchApp synchronizes theme brightness with SharedDeviceDatabase updates',
+        'BenchScoutApp synchronizes theme brightness with SharedDeviceDatabase updates',
         (WidgetTester tester) async {
       tester.view.physicalSize = const Size(1440, 900);
       tester.view.devicePixelRatio = 1.0;
@@ -360,7 +360,7 @@ void main() {
             ChangeNotifierProvider<BenchmarkViewModel>.value(value: benchVm),
             ChangeNotifierProvider<ServerViewModel>.value(value: serverVm),
           ],
-          child: NetBenchApp(sharedDatabase: sharedDb),
+          child: BenchScoutApp(sharedDatabase: sharedDb),
         ),
       );
       await tester.pumpAndSettle();

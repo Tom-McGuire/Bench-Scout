@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:net_bench/data/repositories/benchmark_repository.dart';
-import 'package:net_bench/data/services/iperf/iperf_server_service.dart';
-import 'package:net_bench/ui/view_models/server_view_model.dart';
+import 'package:bench_scout/data/repositories/benchmark_repository.dart';
+import 'package:bench_scout/data/services/iperf/iperf_server_service.dart';
+import 'package:bench_scout/ui/view_models/server_view_model.dart';
 
 void main() {
   group('IPerfServerService Simulated & Fallback Mode', () {

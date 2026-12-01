@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:net_bench/data/services/network/network_interface_service.dart';
-import 'package:net_bench/domain/models/benchmark_config.dart';
-import 'package:net_bench/domain/models/network_adapter.dart';
+import 'package:bench_scout/data/services/network/network_interface_service.dart';
+import 'package:bench_scout/domain/models/benchmark_config.dart';
+import 'package:bench_scout/domain/models/network_adapter.dart';
 
 void main() {
   group('NetworkAdapter Model', () {

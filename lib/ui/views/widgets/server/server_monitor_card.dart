@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:net_bench/domain/models/network_adapter.dart';
-import 'package:net_bench/ui/theme/app_theme.dart';
-import 'package:net_bench/ui/view_models/server_view_model.dart';
-import 'package:net_bench/ui/views/dialogs/installation_guide_dialog.dart';
-import 'package:net_bench/ui/views/widgets/common/command_preview_card.dart';
-import 'package:net_bench/ui/views/widgets/common/status_badge.dart';
+import 'package:bench_scout/domain/models/network_adapter.dart';
+import 'package:bench_scout/ui/theme/app_theme.dart';
+import 'package:bench_scout/ui/view_models/server_view_model.dart';
+import 'package:bench_scout/ui/views/dialogs/installation_guide_dialog.dart';
+import 'package:bench_scout/ui/views/widgets/common/command_preview_card.dart';
+import 'package:bench_scout/ui/views/widgets/common/status_badge.dart';
 
 class ServerMonitorCard extends StatefulWidget {
   const ServerMonitorCard({

@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
-import 'package:net_bench/domain/models/benchmark_result.dart';
-import 'package:net_bench/ui/theme/app_theme.dart';
-import 'package:net_bench/ui/views/widgets/common/status_badge.dart';
+import 'package:bench_scout/domain/models/benchmark_result.dart';
+import 'package:bench_scout/ui/theme/app_theme.dart';
+import 'package:bench_scout/ui/views/widgets/common/status_badge.dart';
 
 class HistoryDataTable extends StatefulWidget {
   const HistoryDataTable({

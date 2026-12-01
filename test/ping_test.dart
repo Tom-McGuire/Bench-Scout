@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:net_bench/data/services/ping/bufferbloat_ping_service.dart';
+import 'package:bench_scout/data/services/ping/bufferbloat_ping_service.dart';
 
 void main() {
   group('BufferbloatPingService Tests', () {

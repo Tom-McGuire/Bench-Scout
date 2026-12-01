@@ -1,7 +1,7 @@
 import 'dart:convert';
-import 'package:net_bench/domain/models/benchmark_config.dart';
-import 'package:net_bench/domain/models/benchmark_result.dart';
-import 'package:net_bench/domain/models/live_sample.dart';
+import 'package:bench_scout/domain/models/benchmark_config.dart';
+import 'package:bench_scout/domain/models/benchmark_result.dart';
+import 'package:bench_scout/domain/models/live_sample.dart';
 
 class IPerfOutputParser {
   IPerfOutputParser({required this.config});

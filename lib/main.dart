@@ -37,21 +37,21 @@ void main(List<String> args) async {
           ),
         ),
       ],
-      child: const NetBenchApp(),
+      child: const BenchScoutApp(),
     ),
   );
 }
 
-class NetBenchApp extends StatefulWidget {
-  const NetBenchApp({super.key, this.sharedDatabase});
+class BenchScoutApp extends StatefulWidget {
+  const BenchScoutApp({super.key, this.sharedDatabase});
 
   final SharedDeviceDatabase? sharedDatabase;
 
   @override
-  State<NetBenchApp> createState() => _NetBenchAppState();
+  State<BenchScoutApp> createState() => _BenchScoutAppState();
 }
 
-class _NetBenchAppState extends State<NetBenchApp> {
+class _BenchScoutAppState extends State<BenchScoutApp> {
   StreamSubscription<void>? _dbSub;
   String _themeMode = AppTheme.isDark ? 'dark' : 'light';
 
@@ -87,7 +87,7 @@ class _NetBenchAppState extends State<NetBenchApp> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Net-Bench • Local Network Benchmarker & iPerf3 Station',
+      title: 'Bench Scout • Local Network Benchmarker & iPerf3 Station',
       debugShowCheckedModeBanner: false,
       themeMode: AppTheme.isDark ? ThemeMode.dark : ThemeMode.light,
       theme: AppTheme.lightTheme(),
