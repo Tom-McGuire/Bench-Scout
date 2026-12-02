@@ -1,7 +1,7 @@
 name: bench_scout
 description: "Bench Scout - Local Network Benchmarker & iPerf3 Station"
 publish_to: 'none'
-version: 0.6.0+1
+version: 0.6.1+1
 
 environment:
   sdk: ^3.13.5
@@ -12,7 +12,6 @@ dependencies:
   cupertino_icons: ^1.0.8
   provider: ^6.1.5+1
   sqlite3: ^3.7.1
-  sqlite3_flutter_libs: ^0.6.0+eol
   path_provider: ^2.1.6
   path: ^1.9.1
   fl_chart: ^1.2.0
@@ -23,9 +22,8 @@ dependencies:
   network_suite_shared:
     git:
       url: https://github.com/Tom-McGuire/network-suite-shared.git
-      ref: main
-
-  material_ui: any
+      ref: v1.1.0
+  material_ui: ^1.11.0
 dev_dependencies:
   flutter_test:
     sdk: flutter

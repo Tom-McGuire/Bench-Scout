@@ -136,7 +136,9 @@ void main() {
       );
 
       // Wait for _init() + loadAdapters()
-      await Future.delayed(const Duration(milliseconds: 50));
+      for (var i = 0; i < 20 && vm.config.bindAddress == null; i++) {
+        await Future.delayed(const Duration(milliseconds: 25));
+      }
 
       expect(vm.config.bindAddress, equals('10.0.0.42'));
 
