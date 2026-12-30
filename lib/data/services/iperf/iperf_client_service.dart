@@ -34,6 +34,7 @@ class IPerfClientService {
 
     // Baseline ping measurement if bufferbloat preset
     double? baselinePing;
+    final loadedPings = <double>[];
     if (pingService != null) {
       baselinePing = await pingService.measurePing(config.targetHost);
     }
@@ -62,8 +63,12 @@ class IPerfClientService {
           if (sample != null) {
             // Optional loaded ping probe during run
             double? loadedPing;
-            if (pingService != null && _collectedSampleIndex % 2 == 0) {
+            if (pingService != null &&
+                parser.collectedSamples.length % 2 == 1) {
               loadedPing = await pingService.measurePing(config.targetHost);
+              if (loadedPing != null) {
+                loadedPings.add(loadedPing);
+              }
             }
 
             final enrichedSample = loadedPing != null
@@ -124,11 +129,15 @@ class IPerfClientService {
       }
 
       // Compile final result
+      final avgLoadedPing = loadedPings.isNotEmpty
+          ? loadedPings.reduce((a, b) => a + b) / loadedPings.length
+          : null;
       final result = parser.compileResult(
         startTime: startTime,
         rawOutput: rawOutputBuffer.toString(),
         status: 'completed',
         baselinePingMs: baselinePing,
+        loadedPingMs: avgLoadedPing,
       );
 
       if (!_resultCompleter.isCompleted) {
@@ -149,8 +158,6 @@ class IPerfClientService {
       }
     }
   }
-
-  int get _collectedSampleIndex => _process != null ? 1 : 0;
 
   void _finishAborted(
     IPerfOutputParser parser,

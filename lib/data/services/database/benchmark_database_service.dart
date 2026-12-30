@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
+import 'package:network_suite_shared/network_suite_shared_core.dart';
 import 'package:path/path.dart' as p;
-import 'package:path_provider/path_provider.dart';
 import 'package:sqlite3/sqlite3.dart';
 import 'package:bench_scout/domain/models/benchmark_result.dart';
 import 'package:bench_scout/domain/models/live_sample.dart';
@@ -17,15 +17,15 @@ class BenchmarkDatabaseService {
   Database? _db;
   Database get db => _db!;
 
-  /// Opens the database file in application support directory or in-memory.
-  Future<void> init({bool inMemory = false}) async {
+  /// Opens the database file in the SuitePaths app data directory or in-memory.
+  Future<void> init({bool inMemory = false, String? dbPathOverride}) async {
     if (_db != null) return;
 
     if (inMemory) {
       _db = sqlite3.openInMemory();
     } else {
-      final appSupportDir = await getApplicationSupportDirectory();
-      final dbPath = p.join(appSupportDir.path, 'bench_scout', 'bench_scout.db');
+      final dbPath = dbPathOverride ??
+          p.join(SuitePaths.appDataDir('bench-scout'), 'bench_scout.db');
       final dbFile = File(dbPath);
       if (!await dbFile.parent.exists()) {
         await dbFile.parent.create(recursive: true);

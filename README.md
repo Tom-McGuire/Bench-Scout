@@ -1,64 +1,81 @@
-# Bench Scout — Local Network Benchmarker & iPerf3 Station
+# Bench Scout — iPerf3 GUI for Windows, macOS, and Linux
 
-A modern, high-performance cross-platform Flutter desktop application (**Windows, macOS, and Linux**) designed for local network throughput testing, jitter/loss analysis, bufferbloat diagnosis, and comparative historical performance benchmarking using **iPerf3**.
+Tracking down slow LAN file transfers, video-call stutter, UDP jitter, or bufferbloat under load shouldn't mean memorizing `iperf3` flags, spinning up remote CLI servers by hand, or losing track of before-and-after cabling runs in terminal scrollback. **Bench Scout** (`bench_scout`) is a fast, native desktop **iPerf3 GUI for Windows, macOS, and Linux** that lets you saturate local links, **test bufferbloat on LAN (Windows, macOS, Linux)**, **measure UDP jitter and packet loss**, and compare historical runs side by side—all from one dark-mode workstation.
 
-> **Documentation:** See [`USER_MANUAL.pdf`](USER_MANUAL.pdf) for the complete illustrated desktop user manual.
+> **Quick Links:**
+> - **Desktop Installer / Suite Hub:** [**Scout Launcher**](https://github.com/Tom-McGuire/Net-App-Launcher) ([Launcher Releases](https://github.com/Tom-McGuire/Net-App-Launcher/releases))
+> - **Direct Downloads:** [**Bench-Scout Releases**](https://github.com/Tom-McGuire/Bench-Scout/releases) (Windows, macOS, Linux)
+> - **Illustrated Guide:** [`USER_MANUAL.pdf`](USER_MANUAL.pdf)
 
 ---
 
-## The Problem It Solves
+## Live Telemetry & Historical Comparison
 
-`iperf3` is the gold standard for bandwidth throughput testing across network infrastructure, switches, access points, and hypervisors (UniFi, pfSense, OPNsense, TrueNAS, Proxmox). However, running tests via command-line arguments across repetitive test cycles makes comparing historical runs, isolating transient packet loss, and observing jitter/bufferbloat trends cumbersome.
+![Bench Scout live throughput gauge, bufferbloat delta, and historical comparison matrix](docs/images/bench-scout-results.png)
 
-**Bench Scout** (`bench_scout`) provides an intuitive desktop control center that wraps both the **client** and **server daemon** workflows of `iperf3`, complete with:
-- Subnet discovery for finding other benchmarker instances on the LAN.
-- Real-time live gauge & area sparklines with micro-telemetry.
-- Automated bufferbloat delta measurement ($RTT_{loaded} - RTT_{idle}$).
-- Built-in test profile presets (1G Full-Duplex, UDP Jitter Check, Bufferbloat Test).
-- Side-by-side historical runs comparison matrix with CSV & JSON exports.
-- Fallback simulation mode and integrated multi-OS installation guide (`winget`, `choco`, `brew`, `apt`, `dnf`, `pacman`).
+### Live Throughput Ramp (5-Second Preview)
+
+![Bench Scout 5-second live throughput gauge and sparkline ramp](docs/images/bench-scout-live-ramp.gif)
+
+---
+
+## Download & Install
+
+### Option 1: Install via Scout Launcher (Recommended)
+Use [**Scout Launcher**](https://github.com/Tom-McGuire/Net-App-Launcher) ([Releases](https://github.com/Tom-McGuire/Net-App-Launcher/releases)) to install, update, and launch **Bench Scout** alongside the rest of the Network Suite with shared NIC selection and theme sync.
+
+### Option 2: Direct Standalone Download
+Grab the latest platform archive from [**Bench-Scout Releases**](https://github.com/Tom-McGuire/Bench-Scout/releases):
+- **Windows (x64):** `Bench-Scout_windows_x64.zip`
+- **macOS (Universal):** `Bench-Scout_macos.zip`
+- **Linux (x64):** `Bench-Scout_linux_x64.tar.gz`
+
+### Dependency: `iperf3` (Optional — Demo Mode Included)
+Live network benchmarks require **`iperf3`** on your system `PATH` (or configured via Settings). Bench Scout also includes a built-in **simulation / demo mode** so you can explore the full UI and guided walkthrough without installing `iperf3`.
+
+| OS | Install Command |
+| :--- | :--- |
+| **Windows (winget)** | `winget install -e --id ar51an.iPerf3` |
+| **Windows (Chocolatey)** | `choco install iperf3` |
+| **macOS (Homebrew)** | `brew install iperf3` |
+| **Ubuntu / Debian** | `sudo apt install iperf3` |
+| **Fedora / RHEL** | `sudo dnf install iperf3` |
+| **Arch Linux** | `sudo pacman -S iperf3` |
 
 ---
 
 ## Key Features
 
-### 1. Integrated Client & Live Benchmark Workspace
-- **Protocol Flexibility**: TCP throughput benchmarking and UDP jitter/packet loss analysis.
-- **Multi-Stream & Bidirectional Modes**: Configure parallel worker threads (streams) and toggle normal, reverse (`-R`), or bidirectional modes.
-- **Hardware Interface Binding**: List all physical & virtual network adapters on the host machine to bind tests to specific NICs (e.g. 10G SFP+, 2.5GbE, or Wi-Fi 6E).
-- **Bufferbloat & Latency Under Load**: Pings the target host prior to saturation ($RTT_{idle}$) and during saturation ($RTT_{loaded}$) to calculate bufferbloat bloat delta.
-- **Dynamic Live Telemetry**: Live throughput gauge, 60-sample area sparkline, instant bitrates, transfer totals, retries, jitter (ms), and lost datagrams.
+### 1. Test Bufferbloat on LAN & Saturate Links (Client Workspace)
+- **Automated Bufferbloat Measurement**: Pings the target host before saturation ($RTT_{idle}$) and during full load ($RTT_{loaded}$) to calculate the bufferbloat delta ($RTT_{loaded} - RTT_{idle}$).
+- **Measure UDP Jitter & Packet Loss**: Switch between TCP throughput and UDP datagram testing with live jitter (ms), lost datagrams, and loss percentage telemetry.
+- **Multi-Stream, Reverse & Bidirectional**: Configure parallel streams (`-P`), reverse (`-R`), or bidirectional (`--bidir`) flows plus one-click presets (*1G Full-Duplex*, *UDP Jitter Check*, *Bufferbloat Test*).
+- **Hardware NIC Binding**: Bind tests to a specific physical or virtual adapter (10GbE SFP+, 2.5GbE, Wi-Fi 6E) directly from the top bar.
+- **Live Telemetry**: Real-time throughput gauge, 60-sample area sparkline, instant/average/peak bitrates, total bytes, and TCP retransmits.
 
-### 2. Integrated Server Daemon Monitor
-- **1-Click Local Server**: Launch an embedded `iperf3 -s` daemon directly from the UI to accept tests from remote clients or LAN nodes.
-- **NIC Selection**: Bind the server listener to any network adapter or `0.0.0.0` (all interfaces).
-- **Live Terminal Log**: Real-time console output displaying incoming connections, stream handshakes, and completion reports.
-- **Clean Lifecycle & Port Cleanup**: Intercepts application window closing to gracefully terminate active server daemons and release listening ports.
+### 2. Integrated iPerf3 Server Daemon
+- **1-Click Local Server**: Launch an embedded `iperf3 -s` daemon right inside Bench Scout to accept incoming tests from any LAN client or remote `iperf3` host.
+- **NIC Binding & One-Off Mode**: Bind to any adapter or `0.0.0.0`, view live server console logs, and automatically clean up the listener process on app exit.
 
-### 3. Automatic Subnet Node Discovery
-- **UDP Broadcast Beaconing**: Background discovery scanner broadcasts on UDP port `52010` to locate other active `Bench Scout` instances across the local subnet.
-- **1-Click Target Selection**: Discovered nodes appear in a dedicated toolbar with hostnames and IP addresses for instant test targeting.
+### 3. Automatic LAN Node Discovery
+- **UDP Broadcast Beaconing**: Discovers other active **Bench Scout** instances on the local subnet over UDP port `52010` for 1-click target selection.
 
-### 4. Historical Test Runs & Comparison Matrix
-- **Local SQLite Storage**: Saves every benchmark run, telemetry samples, parameters, and raw JSON outputs locally via SQLite.
-- **Comparative Diff Matrix**: Select multiple historical runs from the data table to display a side-by-side comparison matrix with delta highlighting (Best Bitrate, Min Jitter, Retransmission deltas).
-- **Report Exports**: Instant RFC-compliant CSV reports and complete JSON run manifests.
+### 4. Historical Run Matrix & Exports
+- **Local SQLite History**: Every run, interval sample, and raw output is stored locally.
+- **Side-by-Side Comparison Matrix**: Select multiple runs (e.g., before/after Cat6A vs. Wi-Fi 6 or QoS tuning) to compare throughput, jitter, retransmits, and bufferbloat deltas.
+- **CSV & JSON Exports**: Export RFC-compliant CSV spreadsheets or full JSON run manifests.
 
-### 5. Multi-OS Installation Guide & Detection
-- Built-in Help modal providing one-click copy commands for:
-  - **Windows**: `winget install iperf3` or `choco install iperf3`
-  - **macOS**: `brew install iperf3`
-  - **Linux**: `apt install iperf3`, `dnf install iperf3`, or `pacman -S iperf3`
-- Live binary detection with real-time "RE-CHECK" and fallback demo simulation mode when testing UI workflows without external dependencies.
+### 5. Headless CLI Worker (`bench_scout_cli`) & Control Server
+- Each release bundles **`bench_scout_cli`** for scripted benchmarks (`run`, `server start|stop`, `serve`, `history list`, `adapters`, `gui status|results|shutdown`) and exposes `SuiteControlServer` on loopback port `44110` for `scout bench` and MCP automation.
 
 ---
 
 ## ⚠️ Note on Windows / macOS Security Prompts
 
-These tools are free and independent projects and are not yet code-signed with expensive commercial certificates:
+These tools are free and independent projects and are not yet code-signed with commercial certificates:
 
 - **Windows**: If SmartScreen appears, click **"More info"** → **"Run anyway"**.
-- **macOS**: Right-click the `.app` file, select **Open**, and confirm the prompt (or run `xattr -c "Bench Scout.app"` in Terminal).
+- **macOS**: Right-click `Bench Scout.app`, select **Open**, and confirm the prompt (or run `xattr -c "Bench Scout.app"` in Terminal).
 
 ---
 
@@ -66,40 +83,33 @@ These tools are free and independent projects and are not yet code-signed with e
 
 ### Prerequisites
 - [Flutter SDK](https://flutter.dev/docs/get-started/install) (3.24+ recommended)
-- Desktop development dependencies:
+- Desktop build toolchain:
   - **Windows**: Visual Studio 2022 with "Desktop development with C++"
   - **macOS**: Xcode & Command Line Tools
-  - **Linux**: `clang`, `cmake`, `ninja-build`, `pkg-config`, `libgtk-3-dev`
-- `iperf3` (optional for live testing; demo mode is included out of the box)
+  - **Linux**: `clang`, `cmake`, `ninja-build`, `pkg-config`, `libgtk-3-dev`, `libsqlite3-dev`
+- `iperf3` (optional for live testing; demo mode works out of the box)
 
-### Run in Development
+### Run & Test
 ```bash
 flutter pub get
 flutter run -d windows    # Or macos / linux
-```
-
-### Run Tests
-```bash
 flutter test
 ```
 
-### Build Production Binary
+### Build Desktop App & CLI Worker
 ```bash
-# Windows
-flutter build windows
+# Desktop GUI
+flutter build windows --release   # Or macos / linux
 
-# macOS
-flutter build macos
-
-# Linux
-flutter build linux
+# Pure-Dart CLI worker
+dart build cli --target=bin/bench_scout_cli.dart -o build/cli
 ```
 
 ---
 
-## Design System
+## Design System & Companion Suite
 
-Styled to match the consistent dark UI design language of companion networking utilities (`net-services`, `igmp-tester`, `syslog-server`, `tshark-interface`):
+Styled to match the shared dark/light UI design language across the Network Suite companion tools (**Service Scout**, **Multicast Scout**, **Syslog Scout**, **TShark Interface**):
 - Background: `#141414` (Deep Charcoal)
 - Card Surfaces: `#1E1E1E` / High: `#252526` / Highest: `#2D2D2D`
 - Accents: Electric Blue `#2979FF` / Cyan `#00E5FF` / Emerald `#00E676`

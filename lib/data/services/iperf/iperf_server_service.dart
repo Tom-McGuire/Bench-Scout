@@ -1,8 +1,8 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'package:network_suite_shared/network_suite_shared_core.dart';
 import 'package:path/path.dart' as p;
-import 'package:path_provider/path_provider.dart';
 import '../../../domain/models/server_state.dart';
 
 class IPerfServerService {
@@ -30,7 +30,11 @@ class IPerfServerService {
 
   Future<File?> _getPidFile() async {
     try {
-      final dir = _customSupportDir ?? await getApplicationSupportDirectory();
+      final dir =
+          _customSupportDir ?? Directory(SuitePaths.appDataDir('bench-scout'));
+      if (!await dir.exists()) {
+        await dir.create(recursive: true);
+      }
       return File(p.join(dir.path, _pidFileName));
     } catch (_) {
       return null;
